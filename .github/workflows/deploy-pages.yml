@@ -43,6 +43,10 @@ jobs:
           # "/PersonalWebPage" for https://<user>.github.io/PersonalWebPage,
           # "" when a custom domain is set in the repository's Pages settings.
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Full site URL, e.g. "https://<user>.github.io/PersonalWebPage", for the sitemap and robots.txt.
+          PAGES_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Google Search Console verification code, set under Settings → Secrets and variables → Actions → Variables.
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

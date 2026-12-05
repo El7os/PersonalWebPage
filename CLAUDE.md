@@ -20,7 +20,7 @@ Each post lives in `src/app/blog/<slug>/` as two files:
 - `content.mdx` — the article body.
 - `page.tsx` — exports `metadata` and renders `<BlogLayout><article className="blog-content">…<Content/></article></BlogLayout>`.
 
-There is no filesystem-driven post index: `src/app/blog/page.tsx` holds a hardcoded `posts` array (slug, title, date, excerpt, readTime) that must be updated manually when adding a post. The home page's featured cards are also hardcoded.
+There is no filesystem-driven post index: `src/lib/posts.ts` holds a hardcoded `posts` array (slug, title, date, excerpt, readTime) that must be updated manually when adding a post. The blog index and `src/app/sitemap.ts` both read it. The home page's featured cards are also hardcoded.
 
 Post assets (images, SVG diagrams) go in `public/blog/<slug>/` and are referenced by absolute path, e.g. `/blog/<slug>/Image_Foo.svg`.
 
@@ -28,6 +28,8 @@ Post assets (images, SVG diagrams) go in `public/blog/<slug>/` and are reference
 The site is published to GitHub Pages by `.github/workflows/deploy-pages.yml` on every push to `main`. `next.config.ts` uses `output: 'export'` (static files in `out/`), `trailingSlash: true` and `images.unoptimized`, and takes `basePath` from the `PAGES_BASE_PATH` env var (`/PersonalWebPage` on a project page, empty locally or with a custom domain).
 
 `next/link` adds the base path by itself; nothing else does. Every other absolute URL — plain `<a href>`, CSS `url(...)`, `next/image` `src` — must go through `withBasePath()` from `src/lib/basePath.ts`. In MDX, use `<Img src="/blog/..." alt="..." />`, never a literal `<img>`: MDX does not route literal JSX tags through the component registry, so they would miss the prefix. `BeforeAfter`, `GameGif` and `GameVideo` prefix their own sources.
+
+The workflow also sets `PAGES_SITE_URL` (full site URL, used by `src/lib/site.ts` for `sitemap.xml`, `robots.txt` and `metadataBase`) and `GOOGLE_SITE_VERIFICATION` (from the repository variable of that name; emits Google Search Console's verification meta tag).
 
 To test a production build locally on Windows, set `MSYS_NO_PATHCONV=1` in Git Bash, otherwise `PAGES_BASE_PATH=/PersonalWebPage` is rewritten into a Windows path.
 

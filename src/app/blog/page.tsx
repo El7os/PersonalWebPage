@@ -1,23 +1,7 @@
 import DecryptText from '@/components/DecryptText';
 import { withBasePath } from '@/lib/basePath';
+import { posts } from '@/lib/posts';
 export default function Blog() {
-    const posts = [
-        {
-            slug: "scalability-with-synthetic-benchmark",
-            title: "Scalability With Synthetic Benchmark in Unreal Engine",
-            date: "October 1, 2026",
-            excerpt: "How Unreal Engine benchmarks the CPU and GPU, turns the results into performance indices and maps them onto scalability settings.",
-            readTime: "8 min read"
-        },
-        {
-            slug: "implementing-per-object-clip-planes",
-            title: "Implementing Per-Object Clip Planes In Unreal Engine 5",
-            date: "June 5, 2026",
-            excerpt: "Extending Unreal Engine's rendering pipeline to support custom clipping planes on individual primitives.",
-            readTime: "15 min read"
-        }
-    ];
-
     return (
         <div className="container" style={{ padding: '4rem 2rem', maxWidth: '900px' }}>
             <h1 className="heading-primary" style={{ marginBottom: '1rem' }}><DecryptText text="Research & Thoughts" /></h1>
